@@ -1,112 +1,127 @@
-# Socio-Economic Wellbeing Analysis Using NIDS (South Africa)
+# NIDS Socioeconomic Wellbeing Analysis
 
-## Project Overview
+A portfolio-grade data engineering and analysis project examining
+**household socioeconomic wellbeing in South Africa** using the
+National Income Dynamics Study (NIDS), Waves 1–5 (2008–2017).
 
-This project presents a high-quality, portfolio-ready data visualisation and analysis of **household socio-economic wellbeing in South Africa** using the **National Income Dynamics Study (NIDS)**. The analysis focuses on **household expenditure per capita** as a proxy for material wellbeing and examines how this indicator evolves **across multiple survey waves**.
-
-Rather than analysing each wave in isolation, the project demonstrates a **scalable multi-wave analytical pipeline**, enabling longitudinal insights into inequality, distributional dynamics, and economic trends.
-
-This project is designed to showcase strong skills in **data wrangling, exploratory data analysis, and statistical visualisation**, using real-world, nationally representative survey data.
-
----
-
-## Dataset
-
-* **Source:** National Income Dynamics Study (NIDS), South Africa
-* **Unit of analysis:** Household
-* **Waves used:** Wave 1–Wave 5
-* **Key variables:**
-
-  * Total household expenditure
-  * Household size
-
-Household expenditure per capita is computed to allow meaningful comparison across households and over time.
-
----
-
-## Methodology
-
-1. **Wave 1 Deep-Dive**
-
-   * Detailed cleaning and exploration to validate assumptions and understand variable structure
-   * Conversion of categorical survey fields to numeric measures
-
-2. **Multi-Wave Pipeline**
-
-   * Generalised loader function to process multiple survey waves consistently
-   * Dynamic feature engineering based on wave-specific schemas
-   * Memory-efficient construction of analytical datasets
-
-3. **Analysis & Visualisation**
-
-   * Descriptive statistics by wave
-   * Distributional analysis of expenditure per capita
-   * Longitudinal trend visualisation
+Per-capita household expenditure is used as a proxy for material
+wellbeing. The project demonstrates a **scalable multi-wave
+analytical pipeline** producing longitudinal insights into
+inequality, distributional dynamics, and urban-rural gaps.
 
 ---
 
 ## Key Findings
 
-* Median household expenditure per capita declines between early survey waves before stabilising in later periods.
-* Expenditure distributions remain highly right-skewed across all waves, indicating persistent inequality.
-* Increases in mean expenditure in later waves are not matched by similar gains in median values, suggesting uneven economic recovery.
+- Median household expenditure **declines between Wave 1 and
+  Wave 3** before stabilising — reflecting real hardship for
+  the majority of South African households post-2008.
+- The **mean-median gap widens over time**, indicating that
+  economic gains in later waves are concentrated at the top.
+- The **urban-rural expenditure gap persists** across all five
+  waves with no meaningful convergence.
+- Expenditure distributions remain **highly right-skewed**
+  across all waves — structural inequality is a persistent
+  feature, not a temporary condition.
 
-These results highlight enduring structural inequality and slow improvements in material wellbeing for the majority of households.
+---
+
+## Project Structure
+```
+nids-socioeconomic-analysis/
+│
+├── data/                    ← NIDS .dta files (not committed)
+│   ├── wave1/
+│   ├── wave2/ ... wave5/
+│
+├── notebooks/
+│   └── nids_socioeconomic_analysis.ipynb
+│
+├── src/                     ← Reusable Python modules
+│   ├── loader.py            ← Wave loading and cleaning
+│   ├── features.py          ← Feature engineering
+│   └── visualise.py         ← Chart generation
+│
+├── outputs/                 ← Saved charts (committed)
+│   ├── wave1_distribution.png
+│   ├── wave1_urban_rural_gap.png
+│   ├── wave1_provincial.png
+│   ├── multiwave_trend.png
+│   ├── multiwave_distribution.png
+│   ├── multiwave_urban_rural_trend.png
+│   └── wave_summary_statistics.csv
+│
+├── reports/
+│   └── findings_summary.md
+│
+├── run_analysis.py          ← Single script to run everything
+├── requirements.txt
+└── .gitignore
+```
+
+---
+
+## Sample Outputs
+
+### Mean vs Median Expenditure Over Time
+![Multiwave Trend](outputs/multiwave_trend.png)
+
+### Urban–Rural Gap Over Time
+![Urban Rural Trend](outputs/multiwave_urban_rural_trend.png)
+
+### Provincial Comparison (Wave 1)
+![Provincial](outputs/wave1_provincial.png)
+
+---
+
+## How to Run
+```bash
+# 1. Clone the repo
+git clone https://github.com/Sinothando-Mthombeni/nids-socioeconomic-analysis.git
+cd nids-socioeconomic-analysis
+
+# 2. Install dependencies
+pip install -r requirements.txt
+
+# 3. Place NIDS .dta files into data/waveX/ directories
+#    Data available from: https://www.datafirst.uct.ac.za/
+
+# 4. Run the full pipeline
+python run_analysis.py
+
+# 5. Or explore interactively
+jupyter notebook notebooks/nids_socioeconomic_analysis.ipynb
+```
 
 ---
 
 ## Tech Stack
 
-* **Programming Language:** Python
-* **Data Processing:** Pandas, NumPy
-* **Visualisation:** Matplotlib, Seaborn
-* **Environment:** Jupyter Notebook / VS Code
+| Layer | Tools |
+|---|---|
+| Language | Python 3.9+ |
+| Data Processing | Pandas, NumPy |
+| Visualisation | Matplotlib, Seaborn |
+| Pipeline | Modular src/ package |
+| Environment | Jupyter, VS Code |
 
 ---
 
-## Project Structure
+## Data Source
 
-```text
-nids-socioeconomic-wellbeing/
-│
-├── data/
-│   ├── wave1/
-│   ├── wave2/
-│   ├── wave3/
-│   ├── wave4/
-│   └── wave5/
-│
-├── notebooks/
-│   └── nids_socioeconomic_analysis.ipynb
-│
-├── README.md
-└── requirements.txt
-```
+National Income Dynamics Study (NIDS), Southern Africa Labour
+and Development Research Unit (SALDRU), University of Cape Town.
+Available via DataFirst: https://www.datafirst.uct.ac.za/
+
+*Data files are not committed to this repository due to
+data use agreement restrictions.*
 
 ---
 
-## How to Run
+## About This Project
 
-1. Clone this repository
-2. Place NIDS `.dta` files into the appropriate `data/waveX/` directories
-3. Install dependencies:
-
-   ```bash
-   pip install -r requirements.txt
-   ```
-4. Open and run the notebook:
-
-   ```bash
-   jupyter notebook notebooks/nids_socioeconomic_analysis.ipynb
-   ```
-
----
-
-## Why This Project Matters
-
-This project demonstrates the ability to:
-
-* Work with complex, real-world survey data
-* Build reusable and scalable analytical pipelines
-* Communicate socio-economic insights through clear, effective visualisations
-
+This analysis builds on work completed during my BSc in
+Information Technology at North-West University. The original
+single-notebook analysis was refactored into a modular,
+production-style pipeline to demonstrate software engineering
+discipline alongside data analysis capability.
